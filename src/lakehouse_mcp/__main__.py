@@ -288,6 +288,19 @@ def main() -> None:
                 port=args.port,
                 message="Streamable HTTP transport is active. DNS rebinding protection is enabled. Do not expose this port to untrusted networks.",
             )
+            _loopback = {"127.0.0.1", "::1", "localhost"}
+            if args.host not in _loopback:
+                logger.warning(
+                    "non_loopback_bind_detected",
+                    host=args.host,
+                    port=args.port,
+                    message=(
+                        "Server is bound to a non-loopback address. "
+                        "The DNS rebinding middleware does not authenticate callers and does not check the actual peer address. "
+                        "Any client that can reach this port can invoke all tools under your IBM Cloud identity. "
+                        "Place an authenticating reverse proxy in front of this endpoint before exposing it to any network."
+                    ),
+                )
             logger.info("http_server_starting", host=args.host, port=args.port)
             security_middleware = [Middleware(DNSRebindingProtectionMiddleware)]
             mcp.run(transport="streamable-http", host=args.host, port=args.port, show_banner=False, middleware=security_middleware)

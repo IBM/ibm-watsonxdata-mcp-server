@@ -30,13 +30,20 @@ def _extract_hostname(host: str) -> str:
 
 
 class DNSRebindingProtectionMiddleware:
-    """Reject requests whose Host or Origin header is not a loopback address.
+    """Defend against browser-based DNS rebinding attacks.
 
     Browsers always send the Origin header on cross-origin requests. After a
     DNS rebinding attack the attacker's hostname resolves to 127.0.0.1, but the
     browser still sends Origin: http://attacker.com. Rejecting non-loopback
-    Origins closes the attack path without affecting legitimate non-browser
-    clients (curl, MCP clients), which do not send Origin at all.
+    Origins closes that browser attack path.
+
+    Scope and limitations:
+    - This middleware checks header *values* only. It does not inspect the
+      actual peer address (scope["client"]), so a non-browser client on a
+      remote IP can supply Host: localhost and pass the check.
+    - This is DNS rebinding protection, not general access control. It does
+      not authenticate callers and does not substitute for a reverse proxy
+      with authentication in front of a non-loopback deployment.
     """
 
     def __init__(self, app: ASGIApp) -> None:
