@@ -21,14 +21,16 @@ attrs==26.1.0
     #   cyclopts
     #   jsonschema
     #   referencing
-authlib==1.9.1
+authlib==1.10.0
     # via
     #   ibm-watsonxdata-mcp-server (pyproject.toml)
     #   fastmcp-slim
 backoff==1.10.0
     # via analytics-python
-beartype==0.22.9
-    # via py-key-value-aio
+beartype==0.23.1
+    # via
+    #   fastmcp-slim
+    #   py-key-value-aio
 cachetools==7.0.5
     # via py-key-value-aio
 caio==0.9.25
@@ -164,7 +166,7 @@ py-key-value-aio==0.4.4
     # via fastmcp-slim
 pycparser==3.0
     # via cffi
-pydantic==2.12.5
+pydantic==2.14.4
     # via
     #   ibm-watsonxdata-mcp-server (pyproject.toml)
     #   fastmcp-slim
@@ -172,7 +174,7 @@ pydantic==2.12.5
     #   mcp-types
     #   openapi-pydantic
     #   pydantic-settings
-pydantic-core==2.41.5
+pydantic-core==2.50.5
     # via pydantic
 pydantic-settings==2.14.2
     # via
@@ -195,7 +197,7 @@ python-dotenv==1.2.2
     # via
     #   fastmcp-slim
     #   pydantic-settings
-python-multipart==0.0.32
+python-multipart==0.0.37
     # via
     #   ibm-watsonxdata-mcp-server (pyproject.toml)
     #   fastmcp-slim
@@ -244,7 +246,6 @@ truststore==0.10.5
     #   httpx2
 typing-extensions==4.16.0
     # via
-    #   anyio
     #   fastmcp-slim
     #   mcp
     #   mcp-types
@@ -255,7 +256,7 @@ typing-extensions==4.16.0
     #   pydantic
     #   pydantic-core
     #   typing-inspection
-typing-inspection==0.4.2
+typing-inspection==0.4.5
     # via
     #   mcp
     #   pydantic
